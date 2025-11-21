@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa Lưới 4x4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Khóa Lưới 4x4</h1>
+            <p class="description">
+                Có một khóa lưới 4x4, mỗi ô là một khóa đơn có hai trạng thái: ngang (-) hoặc dọc (|). Để mở khóa này, tất cả các khóa đơn phải được chuyển về trạng thái ngang. Có một chìa khóa đặc biệt có thể tác động lên bất kỳ khóa đơn nào và thay đổi trạng thái của
+                tất cả các khóa trong cùng hàng và cột với nó, bao gồm chính nó: ngang thành dọc và dọc thành ngang.
+            </p>
+            <p class="goal">
+                <strong>Mục tiêu:</strong> Chuyển tất cả các ô về trạng thái ngang (-)
+            </p>
+        </header>
+
+        <div class="game-area">
+            <div class="grid-container">
+                <div id="grid" class="grid"></div>
+            </div>
+
+            <div class="controls">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Số lần nhấn:</span>
+                        <span id="moveCount" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Trạng thái:</span>
+                        <span id="status" class="stat-value">Chưa bắt đầu</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Thời gian:</span>
+                        <span id="timer" class="stat-value">05:00</span>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button id="startBtn" class="btn btn-primary">Chơi</button>
+                    <button id="resetBtn" class="btn btn-secondary">Khởi tạo lại</button>
+                    <button id="randomBtn" class="btn btn-secondary">Trạng thái ngẫu nhiên</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="victory" class="victory-message hidden">
+            <h2>🎉 Chúc mừng!</h2>
+            <p>Bạn đã mở khóa thành công!</p>
+            <p>Số lần nhấn: <span id="finalMoves"></span></p>
+        </div>
+
+        <div id="timeUp" class="timeup-message hidden">
+            <h2>⏰ Hết giờ!</h2>
+            <p>Bạn chưa hoàn thành trong 5 phút.</p>
+            <div class="timeup-actions">
+                <button id="playAgainBtn" class="btn btn-primary">Chơi lại</button>
+                <button id="exitBtn" class="btn btn-outline">Thoát</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
